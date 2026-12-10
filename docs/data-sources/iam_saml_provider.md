@@ -29,7 +29,7 @@ Reads ObjectScale IAM SAML Identity Providers. When `saml_provider_arn` is provi
 ## Example Usage
 
 ```terraform
-# Copyright (c) 2026 Dell Inc., or its subsidiaries. All Rights Reserved.
+# Copyright (c) 2026 Dell Inc. or its subsidiaries. All Rights Reserved.
 
 # Read a single SAML IdP by ARN.
 data "objectscale_iam_saml_provider" "corp" {
