@@ -149,7 +149,8 @@ func (r *ManagementUserResource) ValidateConfig(ctx context.Context, req resourc
 			)
 			return
 		}
-		if !isPasswordProvided {
+		// an unknown password (for example from a variable) is checked again once its value is known
+		if !isPasswordProvided && !cfg.Password.IsUnknown() {
 			resp.Diagnostics.AddError(
 				"Password is required for LOCAL_USER",
 				"For type LOCAL_USER, 'password' must be provided.",
