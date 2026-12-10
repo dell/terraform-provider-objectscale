@@ -54,9 +54,6 @@ resource "objectscale_iam_user_access_key" "test_iam_user_access_key" {
   username  = "sample_user_1"
   namespace = "ns1"
   status    = "Active"
-  id        = "AKIA80817B9F1F4C72CB"
-
-
 }
 
 # After the execution of above resource block, access key would have been created on the user of the ObjectScale array. For more information, Please check the terraform state file.

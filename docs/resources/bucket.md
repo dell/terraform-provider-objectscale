@@ -85,8 +85,10 @@ resource "objectscale_bucket" "example_bucket" {
   # Optional: Enable server-side encryption
   # is_encryption_enabled = true
 
-  # Optional: Default group permissions
-  default_group_file_read_permission = "true"
+  # Optional: Default group and its permissions (default_group is required when a default_group_*_permission is true,
+  # and cannot be combined with user_acl / group_acl below)
+  # default_group                         = "group1"
+  # default_group_file_read_permission    = "true"
   # default_group_file_write_permission   = "false"
   # default_group_file_execute_permission = "false"
   # default_group_dir_read_permission     = "true"

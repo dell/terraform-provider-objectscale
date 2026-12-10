@@ -32,10 +32,7 @@ data "objectscale_storage_pool" "by_name_local" {
   name = "sp1"
 }
 
-# Example: Get storage pool by name on a remote VDC
-data "objectscale_vdc" "remote_vdc1" {
-  name = "remote_vdc1"
-}
+# Example: Get storage pool by name on a remote VDC (reuses the remote_vdc1 lookup above)
 data "objectscale_storage_pool" "by_name_remote" {
   name   = "remote_sp1"
   vdc_id = data.objectscale_vdc.remote_vdc1.vdcs[0].id
