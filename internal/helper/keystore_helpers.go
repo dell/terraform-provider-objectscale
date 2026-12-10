@@ -52,7 +52,7 @@ func SupportsPKCS8(version OBSVersion) bool {
 }
 
 // ValidateAndNormalizePrivateKey validates that the private key is in PKCS#1 (RSA PRIVATE KEY) or PKCS#8 (PRIVATE KEY) PEM format
-// and normalizes line endings. PKCS#8 is supported on OBS 4.3+, but OBS 4.1 only supports PKCS#1.
+// and normalizes line endings. PKCS#8 is supported on OBS 4.3+, but OBS 4.1 and 4.2 only support PKCS#1.
 // The provider accepts both formats and lets the API handle version-specific validation.
 func ValidateAndNormalizePrivateKey(pemKey string) (string, error) {
 	normalized := NormalizeLineEndings(pemKey)
@@ -68,7 +68,7 @@ func ValidateAndNormalizePrivateKey(pemKey string) (string, error) {
 
 	case "PRIVATE KEY":
 		// PKCS#8 — accepted by provider, API will validate based on OBS version
-		// OBS 4.1 rejects PKCS#8 with error 1008, OBS 4.3+ accepts it
+		// OBS 4.1 and 4.2 reject PKCS#8 with error 1008, OBS 4.3+ accepts it
 		return normalized, nil
 
 	case "ENCRYPTED PRIVATE KEY":
@@ -105,7 +105,7 @@ func ValidatePEMCertificate(pemStr string) error {
 }
 
 // ValidatePEMPrivateKey validates that the given string contains a valid PEM private key in PKCS#1 or PKCS#8 format.
-// PKCS#8 is supported on OBS 4.3+, but OBS 4.1 only supports PKCS#1.
+// PKCS#8 is supported on OBS 4.3+, but OBS 4.1 and 4.2 only support PKCS#1.
 // The provider accepts both formats and lets the API handle version-specific validation.
 func ValidatePEMPrivateKey(pemStr string) error {
 	block, _ := pem.Decode([]byte(pemStr))
@@ -118,7 +118,7 @@ func ValidatePEMPrivateKey(pemStr string) error {
 		return nil
 	case "PRIVATE KEY":
 		// PKCS#8 — accepted by provider, API will validate based on OBS version
-		// OBS 4.1 rejects PKCS#8 with error 1008, OBS 4.3+ accepts it
+		// OBS 4.1 and 4.2 reject PKCS#8 with error 1008, OBS 4.3+ accepts it
 		return nil
 	case "ENCRYPTED PRIVATE KEY":
 		return errors.New("encrypted (passphrase-protected) private keys are not supported")
