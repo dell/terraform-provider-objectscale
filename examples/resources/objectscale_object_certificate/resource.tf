@@ -41,7 +41,7 @@ resource "objectscale_object_certificate" "example" {
 # Example: let ObjectScale generate a self-signed certificate instead
 # resource "objectscale_object_certificate" "self_signed" {
 #   system_selfsigned = true
-#   ip_addresses      = ["10.0.0.10"]
+#   ip_addresses      = ["192.0.2.10"]
 # }
 
 output "object_certificate_chain" {
