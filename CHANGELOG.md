@@ -30,6 +30,7 @@ limitations under the License.
 - Corrected the `private_key` descriptions and the error 1008 hint: ObjectScale 4.1 and 4.2 require PKCS#1 keys; PKCS#8 keys need ObjectScale 4.3 or later
 
 ### Security
+- Upgraded `golang.org/x/crypto` to v0.61.0 and `golang.org/x/net` to v0.65.0 to resolve Black Duck high-severity findings
 - `TF_OBJECTSCALE_DEBUG` output now redacts passwords, secret keys, IAM secret access keys, private keys and keystore values in request and response bodies, and redacts the `X-Sds-Auth-Token` header in every letter case
 
 ## [1.1.1] - 2026-09-30
