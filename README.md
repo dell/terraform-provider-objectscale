@@ -46,10 +46,10 @@ The Terraform Provider for Dell ObjectScale is released and licensed under the M
 
 ## Prerequisites
 
-| **Terraform Provider** | **ObjectScale Version** |         **OS**         |   **Terraform**   | **Golang** |
-|------------------------|:------------------------|:-----------------------|-------------------|------------|
+| **Terraform Provider** |   **ObjectScale Version**  |         **OS**         |   **Terraform**   | **Golang** |
+|------------------------|:---------------------------|:-----------------------|-------------------|------------|
 | v1.1.2                 | 4.1.x, 4.2.x, 4.3.x, 4.4.x | RHEL 9.6, UBUNTU 22.04 | 1.14.x and 1.15.x | 1.26.0     |
-| v1.1.1                 | 4.1.x                   | RHEL 9.6, UBUNTU 22.04 | 1.14.x and 1.15.x | 1.26.0     |
+| v1.1.1                 | 4.1.x                      | RHEL 9.6, UBUNTU 22.04 | 1.14.x and 1.15.x | 1.26.0     |
 
 ## List of Data Sources in Terraform Provider for Dell ObjectScale
 

@@ -61,6 +61,11 @@ func TestReplaceSensitiveHeadersObjectScale(t *testing.T) {
 			expected: `<AccessKey><AccessKeyId>AKIA1</AccessKeyId><SecretAccessKey>******</SecretAccessKey></AccessKey>`,
 		},
 		{
+			name:     "Redact an XML secret element that carries attributes",
+			input:    []byte(`<CreateAccessKeyResult><SecretAccessKey xmlns="https://iam.amazonaws.com/doc/2010-05-08/">wJalrXUtnFEMI</SecretAccessKey></CreateAccessKeyResult>`),
+			expected: `<CreateAccessKeyResult><SecretAccessKey xmlns="https://iam.amazonaws.com/doc/2010-05-08/">******</SecretAccessKey></CreateAccessKeyResult>`,
+		},
+		{
 			name:     "Redact keystore private key with escaped newlines and quotes",
 			input:    []byte(`{"key_and_certificate":{"private_key":"-----BEGIN RSA PRIVATE KEY-----\nMIIE\"x\"\n-----END RSA PRIVATE KEY-----\n","certificate_chain":"-----BEGIN CERTIFICATE-----\nMIIB\n"}}`),
 			expected: `{"key_and_certificate":{"private_key":"******","certificate_chain":"-----BEGIN CERTIFICATE-----\nMIIB\n"}}`,

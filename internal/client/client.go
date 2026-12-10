@@ -168,8 +168,8 @@ var (
 	sensitiveHeaderRegexp = regexp.MustCompile(`(?mi)(Authorization: |X-SDS-AUTH-TOKEN: )([^\r\n]+)|(auth_cookie=)([^;\r\n]+)`)
 	// Non-empty JSON string values whose key names a password, secret, private key or keystore.
 	sensitiveJSONFieldRegexp = regexp.MustCompile(`(?i)("[^"]*(?:password|secret|private_key|keystore)[^"]*"\s*:\s*")(?:[^"\\]|\\.)+(")`)
-	// XML elements such as <SecretAccessKey> or <Password>.
-	sensitiveXMLElementRegexp = regexp.MustCompile(`(<(\w*(?:Password|Secret)\w*)>)[^<]+(</\w+>)`)
+	// XML elements such as <SecretAccessKey> or <Password>, with or without attributes.
+	sensitiveXMLElementRegexp = regexp.MustCompile(`(<(\w*(?:Password|Secret)\w*)(?:\s[^>]*)?>)[^<]+(</\w+>)`)
 )
 
 // replaceSensitiveHeadersObjectScale redacts credentials from HTTP dumps for ObjectScale: sensitive headers,
