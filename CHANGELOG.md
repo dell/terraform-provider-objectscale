@@ -20,7 +20,7 @@ limitations under the License.
 ## [1.1.2] - Unreleased
 
 ### Added
-- Added support for ObjectScale 4.2, 4.3 and 4.4 (qualified with the full functional test suite; see [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md))
+- Added support for ObjectScale 4.2, 4.3 and 4.4 (qualified with the full functional test suite)
 - Added examples for the `objectscale_object_certificate` and `objectscale_vdc_certificate` resources and data sources
 
 ### Fixed
