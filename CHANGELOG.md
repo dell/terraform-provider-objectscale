@@ -17,6 +17,23 @@ limitations under the License.
 
 # Changelog
 
+## [1.1.2] - 2026-12-14
+
+### Added
+- Added support for ObjectScale 4.2, 4.3 and 4.4 (qualified with the full functional test suite)
+- Added examples for the `objectscale_object_certificate` and `objectscale_vdc_certificate` resources and data sources
+
+### Fixed
+- Fixed `terraform destroy` of `objectscale_bucket` on ObjectScale 4.2, which does not support deleting a bucket with `emptyBucket` (error 60027). The delete now falls back to a plain bucket delete
+- Fixed example configurations that did not pass `terraform validate` (bucket, storage pool, IAM SAML provider data source, IAM user access key, and the provider blocks of the IAM user, IAM user access key, object user and object user secret key examples), and removed the example for the non-existent `objectscale_iam_saml_providers` data source
+- Fixed `objectscale_management_user` rejecting a `LOCAL_USER` whose `password` comes from a variable or another unknown value ("Password is required for LOCAL_USER")
+- Corrected the `private_key` descriptions and the error 1008 hint: ObjectScale 4.1 and 4.2 require PKCS#1 keys; PKCS#8 keys need ObjectScale 4.3 or later
+
+### Security
+- Upgraded `golang.org/x/crypto` to v0.61.0 and `golang.org/x/net` to v0.65.0 to resolve Black Duck high-severity findings
+- `TF_OBJECTSCALE_DEBUG` output now redacts passwords, secret keys, IAM secret access keys, private keys and keystore values in request and response bodies, and redacts the `X-Sds-Auth-Token` header in every letter case
+- Removed hardcoded SMTP credentials and SMTP server hostnames from the example data in the bundled ECS OpenAPI specification ([#74](https://github.com/dell/terraform-provider-objectscale/pull/74), [#75](https://github.com/dell/terraform-provider-objectscale/pull/75))
+
 ## [1.1.1] - 2026-09-30
 
 ### Changed
@@ -124,6 +141,7 @@ Each release follows this structure:
 - **Fixed**: Bug fixes
 - **Security**: Security vulnerability fixes
 
+[1.1.2]: https://github.com/dell/terraform-provider-objectscale/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/dell/terraform-provider-objectscale/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/dell/terraform-provider-objectscale/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/dell/terraform-provider-objectscale/releases/tag/v1.0.0

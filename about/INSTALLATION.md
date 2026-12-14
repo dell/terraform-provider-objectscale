@@ -1,5 +1,5 @@
 <!--
-Copyright (c) 2025 Dell Inc., or its subsidiaries. All Rights Reserved.
+Copyright (c) 2025-2026 Dell Inc., or its subsidiaries. All Rights Reserved.
 
 Licensed under the Mozilla Public License Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -26,7 +26,7 @@ Create a file called `main.tf` in your workspace with the following contents
 terraform {
   required_providers {
     objectscale = { 
-      version = "1.0.0"
+      version = "1.1.2"
       source = "registry.terraform.io/dell/objectscale"
     }
   }

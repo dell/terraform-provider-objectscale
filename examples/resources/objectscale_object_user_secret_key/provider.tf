@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2026 Dell Inc., or its subsidiaries. All Rights Reserved.
+Copyright (c) 2026 Dell Inc. or its subsidiaries. All Rights Reserved.
 
 Licensed under the Mozilla Public License Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -24,6 +24,22 @@ terraform {
 }
 
 
+variable "username" {
+  type = string
+}
+
+variable "password" {
+  type      = string
+  sensitive = true
+}
+
+variable "endpoint" {
+  type = string
+}
+
+variable "insecure" {
+  type = bool
+}
 
 provider "objectscale" {
   username = var.username

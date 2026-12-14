@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2026 Dell Inc., or its subsidiaries. All Rights Reserved.
+Copyright (c) 2026 Dell Inc. or its subsidiaries. All Rights Reserved.
 
 Licensed under the Mozilla Public License Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -65,8 +65,8 @@ func (r *ObjectCertificateResource) Schema(ctx context.Context, req resource.Sch
 				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
 			"private_key": schema.StringAttribute{
-				Description:         "Private key in PEM format. Supports PKCS#1 (RSA PRIVATE KEY) and PKCS#8 (PRIVATE KEY) formats. PKCS#8 is supported on OBS 4.3+, but OBS 4.1 requires PKCS#1. Required when system_selfsigned is not set. Mutually exclusive with system_selfsigned.",
-				MarkdownDescription: "Private key in PEM format. Supports PKCS#1 (`RSA PRIVATE KEY`) and PKCS#8 (`PRIVATE KEY`) formats. PKCS#8 is supported on OBS 4.3+, but OBS 4.1 requires PKCS#1. Required when `system_selfsigned` is not set. Mutually exclusive with `system_selfsigned`.",
+				Description:         "Private key in PEM format. Supports PKCS#1 (RSA PRIVATE KEY) and PKCS#8 (PRIVATE KEY) formats. PKCS#8 is supported on OBS 4.3+, but OBS 4.1 and 4.2 require PKCS#1. Required when system_selfsigned is not set. Mutually exclusive with system_selfsigned.",
+				MarkdownDescription: "Private key in PEM format. Supports PKCS#1 (`RSA PRIVATE KEY`) and PKCS#8 (`PRIVATE KEY`) formats. PKCS#8 is supported on OBS 4.3+, but OBS 4.1 and 4.2 require PKCS#1. Required when `system_selfsigned` is not set. Mutually exclusive with `system_selfsigned`.",
 				Optional:            true,
 				Sensitive:           true,
 			},

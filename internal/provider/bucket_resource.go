@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2025-2026 Dell Inc., or its subsidiaries. All Rights Reserved.
+Copyright (c) 2025-2026 Dell Inc. or its subsidiaries. All Rights Reserved.
 
 Licensed under the Mozilla Public License Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -24,6 +24,7 @@ import (
 	"regexp"
 	"strings"
 
+	"terraform-provider-objectscale/internal/client"
 	"terraform-provider-objectscale/internal/clientgen"
 	"terraform-provider-objectscale/internal/helper"
 	"terraform-provider-objectscale/internal/models"
@@ -1483,14 +1484,24 @@ func (r *BucketResource) Delete(ctx context.Context, req resource.DeleteRequest,
 		return
 	}
 
-	_, _, err := r.client.GenClient.BucketApi.BucketServiceDeactivateBucket(ctx, state.Name.ValueString()).Namespace(state.Namespace.ValueString()).EmptyBucket("true").Execute()
-
-	if err != nil {
+	if err := deactivateBucketOnDelete(ctx, r.client, state.Name.ValueString(), state.Namespace.ValueString()); err != nil {
 		resp.Diagnostics.AddError(
 			"Error deleting Bucket",
 			err.Error(),
 		)
 	}
+}
+
+// deactivateBucketOnDelete deletes a bucket with emptyBucket=true. ObjectScale 4.2 does not support
+// emptyBucket (error 60027), so the delete falls back to a plain deactivate, which succeeds for an empty bucket.
+func deactivateBucketOnDelete(ctx context.Context, c *client.Client, name, namespace string) error {
+	_, _, err := c.GenClient.BucketApi.BucketServiceDeactivateBucket(ctx, name).Namespace(namespace).EmptyBucket("true").Execute()
+	if !helper.IsEmptyBucketUnsupported(err) {
+		return err
+	}
+	tflog.Info(ctx, "emptyBucket is not supported by this ObjectScale version, retrying the bucket delete without it")
+	_, _, err = c.GenClient.BucketApi.BucketServiceDeactivateBucket(ctx, name).Namespace(namespace).EmptyBucket("false").Execute()
+	return err
 }
 
 func (r *BucketResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {

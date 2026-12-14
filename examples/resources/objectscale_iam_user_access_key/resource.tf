@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2025 Dell Inc., or its subsidiaries. All Rights Reserved.
+Copyright (c) 2025-2026 Dell Inc. or its subsidiaries. All Rights Reserved.
 
 Licensed under the Mozilla Public License Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -22,9 +22,6 @@ resource "objectscale_iam_user_access_key" "test_iam_user_access_key" {
   username  = "sample_user_1"
   namespace = "ns1"
   status    = "Active"
-  id        = "AKIA80817B9F1F4C72CB"
-
-
 }
 
 # After the execution of above resource block, access key would have been created on the user of the ObjectScale array. For more information, Please check the terraform state file. 

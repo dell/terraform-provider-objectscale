@@ -1,3 +1,20 @@
+/*
+Copyright (c) 2025-2026 Dell Inc. or its subsidiaries. All Rights Reserved.
+
+Licensed under the Mozilla Public License Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://mozilla.org/MPL/2.0/
+
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+
 package client
 
 import (
@@ -163,10 +180,19 @@ func (t *debugTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	return resp, err
 }
 
-// replaceSensitiveHeadersObjectScale redacts sensitive headers from HTTP dumps for ObjectScale
+var (
+	// Authorization and X-SDS-AUTH-TOKEN headers (any case: httputil dumps write X-Sds-Auth-Token) and the auth cookie.
+	sensitiveHeaderRegexp = regexp.MustCompile(`(?mi)(Authorization: |X-SDS-AUTH-TOKEN: )([^\r\n]+)|(auth_cookie=)([^;\r\n]+)`)
+	// Non-empty JSON string values whose key names a password, secret, private key or keystore.
+	sensitiveJSONFieldRegexp = regexp.MustCompile(`(?i)("[^"]*(?:password|secret|private_key|keystore)[^"]*"\s*:\s*")(?:[^"\\]|\\.)+(")`)
+	// XML elements such as <SecretAccessKey> or <Password>, with or without attributes.
+	sensitiveXMLElementRegexp = regexp.MustCompile(`(<(\w*(?:Password|Secret)\w*)(?:\s[^>]*)?>)[^<]+(</\w+>)`)
+)
+
+// replaceSensitiveHeadersObjectScale redacts credentials from HTTP dumps for ObjectScale: sensitive headers,
+// and secret values in JSON or XML request and response bodies.
 func replaceSensitiveHeadersObjectScale(dump []byte) string {
-	// Redact Authorization, X-SDS-AUTH-TOKEN, and Cookie headers
-	sensitiveDataRegexp := regexp.MustCompile(
-		`(?m)(Authorization: |X-SDS-AUTH-TOKEN: )([^\n]+)|(auth_cookie=)([^;]+)`)
-	return sensitiveDataRegexp.ReplaceAllString(string(dump), "$1$3******")
+	redacted := sensitiveHeaderRegexp.ReplaceAllString(string(dump), "$1$3******")
+	redacted = sensitiveJSONFieldRegexp.ReplaceAllString(redacted, "$1******$2")
+	return sensitiveXMLElementRegexp.ReplaceAllString(redacted, "$1******$3")
 }
