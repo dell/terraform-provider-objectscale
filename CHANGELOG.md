@@ -17,7 +17,7 @@ limitations under the License.
 
 # Changelog
 
-## [1.1.2] - Unreleased
+## [1.1.2] - 2026-12-14
 
 ### Added
 - Added support for ObjectScale 4.2, 4.3 and 4.4 (qualified with the full functional test suite)
@@ -32,6 +32,7 @@ limitations under the License.
 ### Security
 - Upgraded `golang.org/x/crypto` to v0.61.0 and `golang.org/x/net` to v0.65.0 to resolve Black Duck high-severity findings
 - `TF_OBJECTSCALE_DEBUG` output now redacts passwords, secret keys, IAM secret access keys, private keys and keystore values in request and response bodies, and redacts the `X-Sds-Auth-Token` header in every letter case
+- Removed hardcoded SMTP credentials and SMTP server hostnames from the example data in the bundled ECS OpenAPI specification ([#74](https://github.com/dell/terraform-provider-objectscale/pull/74), [#75](https://github.com/dell/terraform-provider-objectscale/pull/75))
 
 ## [1.1.1] - 2026-09-30
 
@@ -140,6 +141,7 @@ Each release follows this structure:
 - **Fixed**: Bug fixes
 - **Security**: Security vulnerability fixes
 
+[1.1.2]: https://github.com/dell/terraform-provider-objectscale/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/dell/terraform-provider-objectscale/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/dell/terraform-provider-objectscale/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/dell/terraform-provider-objectscale/releases/tag/v1.0.0
